@@ -2,6 +2,7 @@
 
 **Forecasting the one thing in markets that is actually predictable: tomorrow's range.**
 
+[![CI](https://github.com/hasham-tdl/rangecast/actions/workflows/ci.yml/badge.svg)](https://github.com/hasham-tdl/rangecast/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Status](https://img.shields.io/badge/backtested-walk--forward-success)
@@ -12,6 +13,12 @@ proves it (see [the experiment below](#the-honest-detour-that-led-here)).
 **Volatility is the opposite story.** It clusters and persists, so tomorrow's
 trading range can be forecast with real, measurable skill — and expected range
 is exactly what a trader needs to place stops, set targets, and size positions.
+
+![EURUSD next-day range forecast, out-of-sample](assets/forecast_eurusd.png)
+
+*Out-of-sample EURUSD: the shaded 80% interval and median forecast are produced
+by a model trained only on data before this window. The bands widen and narrow
+with volatility and contained 83% of the realized ranges shown.*
 
 RangeCast predicts, for the next trading day, on forex, stocks/ETFs, futures,
 and crypto:
@@ -121,7 +128,23 @@ rangecast/          The volatility forecaster (the headline tool)
 bias_predictor/     The earlier direction classifier (the honest detour)
   fetch_data.py     Multi-market OHLC fetcher (Alpha Vantage + yfinance)
   predict_bias.py   Calibrated next-day direction model
+tests/              Network-free smoke tests of the pipeline (run in CI)
+scripts/            Regenerates the README chart and social image
 ```
+
+## Development
+
+```bash
+pip install -r requirements.txt pytest
+pytest                              # network-free smoke tests, also run in CI
+
+pip install matplotlib              # to regenerate the figures
+python scripts/plot_forecast.py     # writes assets/*.png from a real OOS run
+```
+
+Continuous integration ([`.github/workflows/ci.yml`](.github/workflows/ci.yml))
+runs the test suite on every push. The tests use synthetic data, so they never
+hit the network and stay deterministic.
 
 ## Disclaimer
 

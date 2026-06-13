@@ -1,0 +1,27 @@
+# Superseded local prototypes (kept on disk, not part of the published project)
+/get-data.py
+/model.py
+/test_tf_imports.py
+
+# Data: fetched at runtime, not committed
+*.csv
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+build/
+dist/
+
+# Environments
+.venv/
+venv/
+env/
+.env
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
